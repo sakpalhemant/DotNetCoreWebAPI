@@ -12,13 +12,13 @@ steps:
 - checkout: self
   fetchDepth: 0
 
-- task: SonarCloudPrepare@4
-  inputs:
-    SonarQube: 'sonarcloud'
-    organization: 'devops-anil-1'
-    scannerMode: 'dotnet'
-    projectKey: 'devops-anil_Dotnetcorewebapi'
-    projectName: 'Dotnetcorewebapi'
+# - task: SonarCloudPrepare@4
+#   inputs:
+#     SonarQube: 'sonarcloud'
+#     organization: 'devops-anil-1'
+#     scannerMode: 'dotnet'
+#     projectKey: 'devops-anil_Dotnetcorewebapi'
+#     projectName: 'Dotnetcorewebapi'
 
 - script: dotnet build --configuration $(buildConfiguration)
   displayName: 'dotnet build $(buildConfiguration)'
@@ -107,7 +107,7 @@ steps:
 
 - task: Docker@2
   inputs:
-    containerRegistry: 'docker'
+    containerRegistry: 'docker-hub'
     repository: 'sakpalhemant/dotnetcoreapi'
     command: 'buildAndPush'
     Dockerfile: '**/Dockerfile'
