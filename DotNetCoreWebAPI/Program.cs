@@ -7,11 +7,11 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddHttpsRedirection(options =>
-{
-    options.HttpsPort = 443;
-    options.RedirectStatusCode = StatusCodes.Status308PermanentRedirect;
-});
+//builder.Services.AddHttpsRedirection(options =>
+//{
+//    options.HttpsPort = 443;
+//    options.RedirectStatusCode = StatusCodes.Status308PermanentRedirect;
+//});
 
 var app = builder.Build();
 
